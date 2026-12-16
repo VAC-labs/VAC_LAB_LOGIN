@@ -7,7 +7,6 @@ const LEN = 4;
 
 export default function LoginForm({ ret }: { ret: string }) {
   const [digits, setDigits] = useState<string[]>(Array(LEN).fill(""));
-  const [remember, setRemember] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [shake, setShake] = useState(false);
@@ -27,7 +26,7 @@ export default function LoginForm({ ret }: { ret: string }) {
       const res = await fetch("/api/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pin, remember, ret }),
+        body: JSON.stringify({ pin, ret }),
       });
       const j = await res.json().catch(() => ({}));
       if (res.ok && j.redirect) {
@@ -114,13 +113,6 @@ export default function LoginForm({ ret }: { ret: string }) {
               />
             ))}
           </div>
-          <button className="login-btn" type="submit" disabled={busy || digits.join("").length !== LEN}>
-            {busy ? "확인 중…" : "입장"}
-          </button>
-          <label className="login-remember">
-            <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
-            로그인 상태 유지
-          </label>
           <p className="login-error" role="alert">{error}</p>
         </form>
       </div>
