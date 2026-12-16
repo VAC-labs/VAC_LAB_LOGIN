@@ -21,7 +21,8 @@ VAC lab 사이트 전체가 함께 쓰는 비밀번호(4자리) 로그인 사이
 | `MENU_URL` | (선택) 공통 메뉴 주소 |
 | `ALLOWED_HOSTS` | (선택) 추가로 허용할 사이트 호스트, 쉼표 구분 |
 
-개인키 새로 만들기 (바꾸면 모든 사이트 로그인이 풀림):
+개인키 만들기: 처음 배포 후 `https://{로그인 사이트}/setup` 을 열면 브라우저에서 키를 만들어 보여 줍니다(키가 이미 설정되어 있으면 표시 안 함).
+또는 아래 명령으로 만들 수 있습니다. 바꾸면 모든 사이트 로그인이 풀립니다.
 ```bash
 node -e 'crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign"]).then(k=>crypto.subtle.exportKey("jwk",k.privateKey)).then(j=>console.log(JSON.stringify({kty:j.kty,crv:j.crv,x:j.x,y:j.y,d:j.d})))'
 ```
