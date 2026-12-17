@@ -117,10 +117,10 @@ export default function LoginForm({ ret }: { ret: string }) {
               />
             ))}
           </div>
-          <p className="login-error" role="alert">{error}</p>
           <div className={`toast ${approved ? "show" : ""}`} role="status" aria-live="polite">
             {approved ? "승인되었습니다" : ""}
           </div>
+          <p className="login-error" role="alert">{error}</p>
         </form>
       </div>
     </div>

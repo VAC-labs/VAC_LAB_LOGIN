@@ -38,9 +38,10 @@ button, input { font: inherit; color: inherit; }
 .setup-text { margin: 10px 0 0; font-size: 13px; line-height: 1.7; color: rgba(255,255,255,.85); text-align: center; }
 .setup-key { width: 100%; border: 0; border-radius: 3px; padding: 10px; font: 12px/1.5 ui-monospace, Menlo, monospace; color: #0f172a; background: #e8eefb; resize: none; }
 
-/* ── 승인 토스트 ── */
-.toast { position: fixed; left: 50%; bottom: 48px; transform: translate(-50%, 16px); padding: 12px 22px; border-radius: 8px;
-  background: #0f172a; color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.25);
-  opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
+/* ── 승인 토스트: 비밀번호 칸 바로 아래 ── */
+.toast { align-self: center; margin-top: 2px; padding: 9px 18px; border-radius: 8px;
+  background: #0f172a; color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.toast:empty { display: none; }
+.toast.show { opacity: 1; transform: translateY(0); }
 .toast.show::before { content: "✓"; margin-right: 8px; color: #4ade80; }
