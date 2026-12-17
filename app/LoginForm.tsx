@@ -10,6 +10,7 @@ export default function LoginForm({ ret }: { ret: string }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [shake, setShake] = useState(false);
+  const [approved, setApproved] = useState(false);
   const refs = useRef<(HTMLInputElement | null)[]>([]);
 
   // 처음, 그리고 틀려서 칸이 비워지면 첫 칸으로 (입력칸이 다시 활성화된 뒤)
@@ -30,6 +31,9 @@ export default function LoginForm({ ret }: { ret: string }) {
       });
       const j = await res.json().catch(() => ({}));
       if (res.ok && j.redirect) {
+        // "승인되었습니다" 토스트를 잠깐 보여 준 뒤 이동
+        setApproved(true);
+        await new Promise((r) => setTimeout(r, 900));
         window.location.replace(j.redirect);
         return;
       }
@@ -106,7 +110,7 @@ export default function LoginForm({ ret }: { ret: string }) {
                 maxLength={LEN}
                 value={d}
                 aria-label={`${i + 1}번째 자리`}
-                disabled={busy}
+                disabled={busy || approved}
                 onChange={(e) => setAt(i, e.target.value)}
                 onKeyDown={(e) => onKey(i, e)}
                 onFocus={(e) => e.target.select()}
@@ -114,6 +118,9 @@ export default function LoginForm({ ret }: { ret: string }) {
             ))}
           </div>
           <p className="login-error" role="alert">{error}</p>
+          <div className={`toast ${approved ? "show" : ""}`} role="status" aria-live="polite">
+            {approved ? "승인되었습니다" : ""}
+          </div>
         </form>
       </div>
     </div>
