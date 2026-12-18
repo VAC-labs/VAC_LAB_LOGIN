@@ -86,7 +86,7 @@ export default function LoginForm({ ret }: { ret: string }) {
     <div className="login">
       <div className="login-box">
         <img className="login-logo" src="/vm-logo-white.png" alt="밸류맵감정평가법인" />
-        <h1 className="login-title">VAAS</h1>
+        <h1 className="login-title">VAC lab.</h1>
         <p className="login-sub">Valuemap Appraisal Assistance System</p>
 
         <form

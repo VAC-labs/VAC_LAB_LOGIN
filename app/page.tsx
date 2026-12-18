@@ -28,7 +28,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ r
         <div className="login-box">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="login-logo" src="/vm-logo-white.png" alt="밸류맵감정평가법인" />
-          <h1 className="login-title">VAAS</h1>
+          <h1 className="login-title">VAC lab.</h1>
           <p className="login-sub">Valuemap Appraisal Assistance System</p>
           <ul className="portal">
             {sites.map((m) => (
